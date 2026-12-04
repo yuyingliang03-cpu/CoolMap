@@ -15,7 +15,7 @@ async function getRoute(lon1, lat1, lon2, lat2){
   let json = await response.json();
 
   //Check if a route was found
-  if (json.code! == "Ok" || json.routes.length ===0){
+  if (json.code !== "Ok" || !json.routes || json.routes.length ===0){
     throw new Error("No route found");
   }
 
